@@ -1,0 +1,116 @@
+<view class="container">
+  <view class="room-header" wx:if="{{room}}">
+    <view class="room-name">{{room.roomName}}</view>
+    <view class="room-actions">
+      <button class="action-btn" bindtap="copyShareCode" wx:if="{{room.shareCode}}">
+        <text class="action-icon">📋</text>
+        分享码
+      </button>
+      <button class="action-btn danger" bindtap="deleteRoom" wx:if="{{isCreator}}">
+        <text class="action-icon">🗑️</text>
+        删除
+      </button>
+    </view>
+  </view>
+
+  <view class="share-card" wx:if="{{room && room.shareCode}}">
+    <view class="share-title">房间邀请码</view>
+    <view class="share-code">{{room.shareCode}}</view>
+    <view class="share-desc">复制邀请码发送给室友，即可加入房间</view>
+    <button class="share-btn" bindtap="copyShareCode">复制邀请码</button>
+  </view>
+
+  <view class="members-section" wx:if="{{room && room.members.length > 0}}">
+    <view class="section-title">房间成员 ({{room.members.length}})</view>
+    <view class="members-list">
+      <view 
+        class="member-item" 
+        wx:for="{{room.members}}" 
+        wx:key="openId"
+      >
+        <image 
+          class="member-avatar" 
+          src="{{item.avatarUrl}}" 
+        />
+        <view class="member-info">
+          <view class="member-name">{{item.nickName}}</view>
+          <view class="member-role" wx:if="{{item.openId === room.creatorOpenId}}">创建者</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 本月统计 -->
+  <view class="stats-section" wx:if="{{stats}}">
+    <view class="section-title">{{stats.month}} 统计</view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <view class="stat-value">¥{{stats.totalAmountStr}}</view>
+        <view class="stat-label">本月总支出</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">¥{{stats.avgPerPersonStr}}</view>
+        <view class="stat-label">人均应缴</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{stats.billCount}}</view>
+        <view class="stat-label">账单笔数</view>
+      </view>
+    </view>
+
+    <view class="category-bar" wx:if="{{stats.categoryStats}}">
+      <view class="cat-item" wx:if="{{stats.categoryStats.water > 0}}">
+        <view class="cat-label">水费</view>
+        <view class="cat-amount">¥{{stats.categoryStats.waterStr}}</view>
+      </view>
+      <view class="cat-item" wx:if="{{stats.categoryStats.electric > 0}}">
+        <view class="cat-label">电费</view>
+        <view class="cat-amount">¥{{stats.categoryStats.electricStr}}</view>
+      </view>
+      <view class="cat-item" wx:if="{{stats.categoryStats.network > 0}}">
+        <view class="cat-label">网费</view>
+        <view class="cat-amount">¥{{stats.categoryStats.networkStr}}</view>
+      </view>
+      <view class="cat-item" wx:if="{{stats.categoryStats.other > 0}}">
+        <view class="cat-label">其他</view>
+        <view class="cat-amount">¥{{stats.categoryStats.otherStr}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bills-section">
+    <view class="section-header">
+      <view class="section-title">账单列表</view>
+      <button class="add-btn" bindtap="goAddBill">+ 录入账单</button>
+    </view>
+
+    <view class="bill-list" wx:if="{{bills.length > 0}}">
+      <view 
+        class="bill-card" 
+        wx:for="{{bills}}" 
+        wx:key="_id"
+        bindtap="goBillDetail"
+        data-bill-id="{{item._id}}"
+      >
+        <view class="bill-type">{{item.typeName}}</view>
+        <view class="bill-info">
+          <view class="bill-amount">¥{{item.amountStr}}</view>
+          <view class="bill-meta">
+            <text>{{item.month}}</text>
+            <text class="dot">·</text>
+            <text>{{item.payerName}}</text>
+          </view>
+        </view>
+        <view class="bill-status {{item.statusClass}}">
+          {{item.statusText}}
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-bills" wx:else>
+      <view class="empty-icon"></view>
+      <view class="empty-text">暂无账单</view>
+      <view class="empty-desc">点击上方按钮录入第一笔账单</view>
+    </view>
+  </view>
+</view>

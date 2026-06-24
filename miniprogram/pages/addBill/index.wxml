@@ -1,0 +1,90 @@
+<view class="container">
+  <view class="card">
+    <view class="title">录入账单</view>
+
+    <view class="form-item">
+      <view class="label">账单类型</view>
+      <picker mode="selector" range="{{types}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker">
+          {{typeName}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="label">金额 (元)</view>
+      <input 
+        class="input" 
+        type="digit"
+        placeholder="请输入金额" 
+        value="{{amount}}" 
+        bindinput="onAmountInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="label">账单月份</view>
+      <picker mode="date" fields="month" value="{{month}}" bindchange="onMonthChange">
+        <view class="picker">
+          {{month}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="label">垫付人</view>
+      <picker mode="selector" range="{{memberNames}}" value="{{payerIndex}}" bindchange="onPayerChange">
+        <view class="picker">
+          <image class="picker-avatar" src="{{payerAvatar}}" />
+          {{payerName}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="label">备注 (选填)</view>
+      <input 
+        class="input" 
+        placeholder="例如：本月电费偏高" 
+        value="{{remark}}" 
+        bindinput="onRemarkInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="label">凭证图片 (选填)</view>
+      <view class="image-upload-area">
+        <view class="image-picker" wx:if="{{!imageTempPath}}" bindtap="chooseImage">
+          <text class="picker-plus">+</text>
+          <text class="picker-text">上传凭证</text>
+        </view>
+        <view class="image-preview-wrapper" wx:if="{{imageTempPath}}">
+          <image class="image-preview" src="{{imageTempPath}}" mode="aspectFill" />
+          <view class="image-remove" bindtap="removeImage">×</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="split-line"></view>
+
+    <view class="share-preview" wx:if="{{members.length > 0}}">
+      <view class="preview-title">分摊预览 ({{members.length}}人)</view>
+      <view class="share-list">
+        <view class="share-item" wx:for="{{sharePreview}}" wx:key="openId">
+          <image class="share-avatar" src="{{item.avatarUrl}}" />
+          <view class="share-info">
+            <view class="share-name">{{item.nickName}}</view>
+            <view class="share-amount">¥{{item.amountStr}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button class="submit-btn" bindtap="submit" loading="{{loading}}">
+      确认录入
+    </button>
+  </view>
+</view>

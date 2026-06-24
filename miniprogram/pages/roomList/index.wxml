@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-info-card">
+    <view class="user-info-left" bindtap="goUserCenter">
+      <image class="user-avatar-large" src="{{userAvatar}}" mode="aspectFill" />
+      <view class="user-info-text">
+        <view class="user-greeting">{{hasUserInfo ? '你好，' + userNickName : '你好，访客'}}</view>
+        <view class="user-status">{{hasUserInfo ? '点击管理个人中心' : '点击授权获取头像昵称'}}</view>
+      </view>
+    </view>
+    <button wx:if="{{!hasUserInfo}}" class="auth-btn" bindtap="goUserCenter">去完善资料</button>
+    <view wx:else class="enter-arrow" bindtap="goUserCenter">›</view>
+  </view>
+
+  <view class="section-header">
+    <view class="title">我的房间</view>
+    <view class="subtitle">管理寝室水电费账单</view>
+  </view>
+
+  <view class="action-bar">
+    <button class="btn-primary" bindtap="goCreateRoom">
+      <text class="btn-icon">+</text>
+      创建房间
+    </button>
+    <button class="btn-secondary" bindtap="goJoinRoom">
+      <text class="btn-icon">⊕</text>
+      加入房间
+    </button>
+  </view>
+
+  <view class="list" wx:if="{{rooms.length > 0}}">
+    <view 
+      class="room-card" 
+      wx:for="{{rooms}}" 
+      wx:key="_id" 
+      bindtap="goRoomDetail"
+      data-room-id="{{item._id}}"
+    >
+      <view class="room-info">
+        <view class="room-name">{{item.roomName}}</view>
+        <view class="room-meta">
+          <text class="member-count">{{item.memberCount}}位成员</text>
+          <text class="update-time">{{item.updateTimeStr}}</text>
+        </view>
+      </view>
+      <view class="room-members">
+        <image 
+          wx:for="{{item.displayMembers}}" 
+          wx:for-item="m" 
+          wx:key="openId"
+          class="avatar"
+          src="{{m.avatarUrl}}"
+        />
+        <view class="more" wx:if="{{item.hasMoreMembers}}">
+          +{{item.extraCount}}
+        </view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <image class="empty-icon" src="/images/create_cbr.png" />
+    <view class="empty-text">还没有房间</view>
+    <view class="empty-desc">点击上方按钮创建房间或加入室友的房间</view>
+  </view>
+</view>

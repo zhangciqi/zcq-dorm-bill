@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="bill-card" wx:if="{{bill}}">
+    <view class="bill-header">
+      <view class="bill-type-badge">{{bill.typeName}}</view>
+      <view class="bill-status {{bill.statusClass}}">
+        {{bill.statusText}}
+      </view>
+    </view>
+
+    <view class="bill-amount">¥{{bill.amountStr}}</view>
+
+    <view class="bill-info">
+      <view class="info-row">
+        <text class="info-label">月份</text>
+        <text class="info-value">{{bill.month}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">垫付人</text>
+        <view class="info-value with-avatar">
+          <image class="small-avatar" src="{{payerAvatar}}" />
+          {{payerName}}
+        </view>
+      </view>
+      <view class="info-row" wx:if="{{bill.remark}}">
+        <text class="info-label">备注</text>
+        <text class="info-value">{{bill.remark}}</text>
+      </view>
+      <view class="info-row" wx:if="{{imageUrl}}">
+        <text class="info-label">缴费凭证</text>
+        <view class="voucher-wrapper" bindtap="previewImage">
+          <image class="bill-voucher" src="{{imageUrl}}" mode="aspectFill" />
+          <view class="voucher-tip">点击预览</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="shares-section">
+    <view class="section-title">分摊明细</view>
+    <view class="shares-list">
+      <view 
+        class="share-item" 
+        wx:for="{{shares}}" 
+        wx:key="openId"
+        bindtap="onStatusChange"
+        data-index="{{index}}"
+      >
+        <image 
+          class="share-avatar" 
+          src="{{item.avatarUrl}}" 
+        />
+        <view class="share-info">
+          <view class="share-name">{{item.nickName}}</view>
+          <view class="share-amount">¥{{item.amountStr}}</view>
+        </view>
+        <view class="share-status">
+          <switch 
+            checked="{{item.paid}}" 
+            disabled="{{item.disabled}}"
+            color="#07C160"
+          />
+          <text class="status-text">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions" wx:if="{{canDelete}}">
+    <button class="delete-btn" bindtap="deleteBill">删除账单</button>
+  </view>
+</view>

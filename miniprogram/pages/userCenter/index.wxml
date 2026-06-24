@@ -1,0 +1,65 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+      <view class="avatar-tip">点击更换头像</view>
+    </button>
+    <view class="nickname-row">
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="点击输入昵称"
+        value="{{nickName}}"
+        bind:blur="onNickNameBlur"
+      />
+    </view>
+    <view class="user-desc">寝室账单分摊助手</view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-title">我的数据</view>
+    <view class="stats-grid">
+      <view class="stats-item">
+        <view class="stats-num">{{stats.roomCount}}</view>
+        <view class="stats-label">参与房间</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-num">¥{{stats.totalPaid}}</view>
+        <view class="stats-label">累计垫付</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-num">¥{{stats.totalOwed}}</view>
+        <view class="stats-label">待缴总额</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-num">{{stats.unsettledCount}}</view>
+        <view class="stats-label">待缴笔数</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置区域 -->
+  <view class="settings-card">
+    <view class="settings-title">设置</view>
+    <view class="settings-list">
+      <view class="setting-item" bindtap="clearCache">
+        <text class="setting-name">清除缓存</text>
+        <text class="setting-arrow">›</text>
+      </view>
+      <view class="setting-item" bindtap="showAbout">
+        <text class="setting-name">关于我们</text>
+        <text class="setting-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+</view>

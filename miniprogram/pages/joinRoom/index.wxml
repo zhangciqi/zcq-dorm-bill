@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="card">
+    <view class="title">输入分享码</view>
+    <view class="desc">请输入室友分享的6位房间邀请码</view>
+    
+    <view class="input-group">
+      <input 
+        class="code-input" 
+        placeholder="请输入6位分享码" 
+        value="{{shareCode}}" 
+        bindinput="onInput"
+        maxlength="6"
+        type="text"
+      />
+    </view>
+
+    <button class="submit-btn" bindtap="submit" loading="{{loading}}">
+      加入房间
+    </button>
+  </view>
+</view>

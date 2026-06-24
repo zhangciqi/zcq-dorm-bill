@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/roomList/index",
+    "pages/createRoom/index",
+    "pages/roomDetail/index",
+    "pages/addBill/index",
+    "pages/billDetail/index",
+    "pages/joinRoom/index",
+    "pages/userCenter/index",
+    "pages/index/index",
+    "pages/example/index"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "寝室账单",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
